@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: #f5f6ef;
+}
+
+body {
+  min-height: 100vh;
+  color: #18201d;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(239, 121, 95, 0.13), transparent 28rem),
+    radial-gradient(circle at 90% 20%, rgba(39, 117, 87, 0.11), transparent 30rem), #f5f6ef;
+}
+
+::selection {
+  color: white;
+  background: #277557;
+}
+
+@layer components {
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-paper focus-visible:ring-2 focus-visible:ring-leaf-500;
+  }
+
+  .field {
+    @apply focus-ring w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm shadow-sm transition placeholder:text-black/35 hover:border-black/20;
+  }
+
+  .button-primary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-leaf-700 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
+  }
+
+  .button-secondary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-black/20;
+  }
+}
